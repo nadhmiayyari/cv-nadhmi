@@ -207,7 +207,7 @@ const experiences: Experience[] = [
   {
     company: 'Infor',
     role: 'Développeur Full Stack Java / Angular Senior',
-    period: 'Février 2024 – décembre 2025',
+    period: 'Février 2024 – décembre 2024',
     project: 'POC d’intégration Infor M3 Cloud → Infor Supply Chain Planning',
     context:
       "Infor voulait valider une nouvelle façon d'alimenter son outil de planification de production avec les données de l'ERP M3 : consommer les flux Kafka publiés par M3, puis exposer ces données via une API GraphQL.",
