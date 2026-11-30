@@ -173,11 +173,12 @@ const experiences: Experience[] = [
         ],
       },
       {
-        title: 'Proposition technique : actions exécutées après le commit',
-        why: "Ne jamais publier un événement ni envoyer une notification pour une transaction qui finit en rollback.",
+        title: 'Propositions techniques et POC (hors demande du client)',
+        why: "Améliorer la fiabilité et les performances de la librairie de chiffrement et des publications d'événements, à mon initiative.",
         tech: [
-          'Pattern déjà mis en œuvre chez LittleBig Connection : actions enregistrées dans un `ThreadLocal.withInitial(ArrayList::new)` pendant la transaction.',
-          'Exécution dans `afterTransactionCompletion()` d’un intercepteur Hibernate, puis `remove()` systématique pour éviter les fuites sur les threads réutilisés du pool.',
+          'POC : `Cipher` isolé par thread via `ThreadLocal`, car il n’est pas thread-safe, pour éviter de le recréer à chaque chiffrement.',
+          'POC : actions exécutées après le commit, pattern déjà utilisé chez LittleBig Connection : `ThreadLocal.withInitial(ArrayList::new)` alimenté pendant la transaction, vidé dans `afterTransactionCompletion()` d’un intercepteur Hibernate.',
+          '`remove()` systématique pour éviter les fuites mémoire sur les threads réutilisés du pool.',
         ],
       },
       {
@@ -452,6 +453,7 @@ const projects: Project[] = [
     tech: [
       'AES-GCM : le tag d’authentification détecte toute altération des données chiffrées.',
       'Tokenisation des IBAN et des fiches tiers, librairie réutilisée par tous les services.',
+      'POC proposé hors demande du client : `Cipher` isolé par thread via `ThreadLocal`, car il n’est pas thread-safe.',
     ],
     tags: ['Java 21', 'AES-GCM', 'PCI-DSS', 'RGPD'],
   },
@@ -522,7 +524,7 @@ const projects: Project[] = [
     title: 'Actions exécutées après le commit (ThreadLocal)',
     company: 'LittleBig Connection · Teamwill',
     problem: 'Un e-mail ou un événement pouvait partir pour une transaction finalement annulée : le système annonçait quelque chose qui n’existait pas en base.',
-    solution: 'Les actions sont mises en attente par thread pendant la transaction et exécutées seulement après le commit. Pattern utilisé chez LittleBig, puis proposé et implémenté chez Teamwill.',
+    solution: 'Les actions sont mises en attente par thread pendant la transaction et exécutées seulement après le commit. Pattern utilisé chez LittleBig, puis proposé chez Teamwill (MFS) sous forme de POC, hors demande du client.',
     flow: ['Requête', 'Transaction', 'ThreadLocal', 'Commit', 'E-mail / Kafka'],
     tech: [
       '`ThreadLocal.withInitial(ArrayList::new)` alimenté pendant la transaction, vidé dans `afterTransactionCompletion()` d’un intercepteur Hibernate.',

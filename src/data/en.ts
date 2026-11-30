@@ -158,11 +158,12 @@ const experiences: Experience[] = [
         ],
       },
       {
-        title: 'Technical proposal: actions run after commit',
-        why: 'Never publish an event or send a notification for a transaction that ends in a rollback.',
+        title: 'Technical proposals and POCs (not requested by the client)',
+        why: 'Improve the reliability and performance of the encryption library and of event publishing, on my own initiative.',
         tech: [
-          'Pattern I had already implemented at LittleBig Connection: actions registered in a `ThreadLocal.withInitial(ArrayList::new)` during the transaction.',
-          'Run in a Hibernate interceptor’s `afterTransactionCompletion()`, then always `remove()` to avoid leaks on reused pool threads.',
+          'POC: `Cipher` isolated per thread with `ThreadLocal`, since it is not thread-safe, to avoid recreating it for every encryption.',
+          'POC: actions run after commit, a pattern already used at LittleBig Connection: `ThreadLocal.withInitial(ArrayList::new)` filled during the transaction, drained in a Hibernate interceptor’s `afterTransactionCompletion()`.',
+          'Always `remove()` to avoid memory leaks on reused pool threads.',
         ],
       },
       {
@@ -443,6 +444,7 @@ const projects: Project[] = [
     tech: [
       'AES-GCM: the authentication tag detects any tampering with encrypted data.',
       'Tokenisation of IBANs and third-party records, in a library reused by every service.',
+      'POC proposed without a client request: `Cipher` isolated per thread with `ThreadLocal`, since it is not thread-safe.',
     ],
     tags: ['Java 21', 'AES-GCM', 'PCI-DSS', 'GDPR'],
   },
@@ -513,7 +515,7 @@ const projects: Project[] = [
     title: 'Actions run after commit (ThreadLocal)',
     company: 'LittleBig Connection · Teamwill',
     problem: 'An e-mail or an event could be sent for a transaction that was eventually rolled back: the system announced something that did not exist in the database.',
-    solution: 'Actions are queued per thread during the transaction and run only after the commit. Pattern used at LittleBig, then proposed and implemented at Teamwill.',
+    solution: 'Actions are queued per thread during the transaction and run only after the commit. Pattern used at LittleBig, then proposed at Teamwill (MFS) as a POC, without a client request.',
     flow: ['Request', 'Transaction', 'ThreadLocal', 'Commit', 'E-mail / Kafka'],
     tech: [
       '`ThreadLocal.withInitial(ArrayList::new)` filled during the transaction, drained in a Hibernate interceptor’s `afterTransactionCompletion()`.',
