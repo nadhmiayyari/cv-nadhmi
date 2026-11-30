@@ -10,9 +10,9 @@ const profile: Profile = {
     "J'interviens sur l'authentification et la sécurité (OAuth2, OpenID Connect, SSO), les architectures événementielles (Kafka, RabbitMQ) et la migration de systèmes historiques vers des architectures modernes, du back-end Spring Boot jusqu'aux interfaces Angular et Vue.",
   location: 'Tunis, Tunisie',
   // À compléter : laissez une valeur vide ('') pour masquer une ligne.
-  email: 'votre.email@exemple.com',
+  email: 'nadhmii.ayarii@gmail.com',
   phone: '',
-  linkedin: 'https://www.linkedin.com/in/votre-profil',
+  linkedin: 'https://www.linkedin.com/in/ayari-nadhmi',
   github: '',
 }
 
@@ -28,7 +28,7 @@ const experiences: Experience[] = [
   {
     company: 'Oodrive',
     role: 'Développeur Full Stack Java / Angular',
-    period: "2026 – aujourd'hui",
+    period: "Juin 2026 – aujourd'hui",
     project: "Migration du fournisseur d'identité de la plateforme",
     context:
       "Éditeur français de solutions SaaS sécurisées (partage de fichiers, signature électronique, data rooms). Remplacement du serveur d'authentification interne Heimdall par Zitadel (SSO, OAuth2 / OpenID Connect), avec une bibliothèque d'authentification Spring Boot intégrée aux applications, une gateway OAuth2 qui gère les jetons et les sessions, et un service d'administration des fournisseurs d'identité.",
@@ -62,20 +62,23 @@ const experiences: Experience[] = [
         ],
       },
       {
-        title: 'Administration du rate limiting des clients OAuth2',
-        why: "Permettre au Support d'ajuster le quota d'appels d'une intégration cliente sans passer par les développeurs.",
-        tech: [
-          'Écran Angular branché sur l’API `/api/rate-limit` : enregistrement en upsert, consultation, désactivation, consommation en cours.',
-          'Réutilisation des composants internes `ng-oui-table`, `oui-form-switch` et `oui-form-counter`.',
-          'Côté serveur : filtre Spring sur `/authorize`, `/token` et `/check_token`, compteur Redis à fenêtre fixe par `client_id`, réponse HTTP 429.',
-        ],
-      },
-      {
         title: 'Fiabilisation du WebSocket du carnet d’adresses',
         why: 'Les utilisateurs non-administrateurs recevaient un refus (403) relancé toutes les 500 ms, sans fin.',
         tech: [
           'Connexion STOMP ouverte au premier `listenTopic` ou `sendMessage`, et non plus à l’injection du service.',
           'Backoff exponentiel (1, 2, 4, 8 s, plafonné à 30 s), arrêt après 5 échecs, compteur remis à zéro à chaque connexion réussie.',
+        ],
+      },
+      {
+        title: 'Rebranding produit Oodrive Meet → Board',
+        why: "Le produit Oodrive Meet devient Board : le nom, le logo et la couleur devaient changer partout en même temps, sans incohérence entre les applications.",
+        tech: [
+          '`oui-resources` (design system) : ajout de la nouvelle couleur produit Board dans les variables de style.',
+          '`ng-asgard-admin-common` (bibliothèque Angular commune) : couleur Meet alignée sur la couleur de marque Board, publiée en version 27.24.0.',
+          '`asgard-home-frontend` (portail utilisateur) : nouveau logo et nouvelle couleur Board, correction de la casse « Board » dans le fichier de traduction.',
+          '`asgard-admin-frontend` (portail d\u2019administration) : remplacement des références Meet par Board et mise à jour des traductions de la signature électronique.',
+          '`asgard-admin-emails` (templates d\u2019e-mails transactionnels) : nouveau logo Board et correction de la hauteur de l\u2019image dans les e-mails.',
+          '`asgard-home` (backend du portail) : montée de version du front embarqué pour livrer le rebranding.',
         ],
       },
       {
@@ -87,6 +90,14 @@ const experiences: Experience[] = [
         ],
       },
       {
+        title: 'Spike : transformation en masse de contacts en utilisateurs',
+        why: "Après la transformation de plusieurs contacts en utilisateurs, aucun message de succès ne s'affichait et la liste ne se rafraîchissait pas : l'administrateur ne savait pas si l'opération avait réussi.",
+        tech: [
+          'Reproduction du scénario sur 50 contacts (licences, stockage, option « Contact to User »).',
+          'Analyse du traitement asynchrone et compte rendu technique avec les pistes de correction (notification de fin, rafraîchissement de la liste).',
+        ],
+      },
+      {
         title: 'Correctifs métier du portail d’administration',
         why: 'Corriger des écrans qui masquaient des options à certains clients ou en montraient à des profils non autorisés.',
         tech: [
@@ -95,22 +106,39 @@ const experiences: Experience[] = [
         ],
       },
       {
+        title: 'Intégration des bibliothèques dans les applications',
+        why: "Livrer les évolutions des bibliothèques partagées dans les applications sans casser les versions en production.",
+        tech: [
+          'Montée de version coordonnée de `ng-oui-application-header`, `ng-oo-core`, `ng-oo-platform` et `ng-asgard-admin-common` dans le portail utilisateur.',
+          'Branches snapshot, tags de release et changelogs générés à partir des Conventional Commits.',
+        ],
+      },
+      {
         title: 'Qualité et outillage front-end',
         why: 'Rendre le code plus simple à maintenir et les livraisons plus sûres sur une dizaine de bibliothèques partagées.',
         tech: [
           'Refactoring de l’héritage vers la composition : `refreshableList()`, `DestroyRef`, `takeUntilDestroyed()`, pipe pur `DaysSincePipe`. Présentation interne sur le sujet.',
           'Montée de version Angular 19.2.24, configuration ESLint partagée (flat config), releases en semver avec Conventional Commits et commitlint sur GitLab CI.',
-          'Rebranding Meet → Board sur 6 dépôts (portails, e-mails, design system, traductions).',
-        ],
+                  ],
+      },
+      {
+        title: 'Incidents de production et performances',
+        why: 'Garantir la disponibilité d\u2019une plateforme utilisée chaque jour par de grands groupes.',
+        tech: ['Analyse des incidents complexes et de leur cause, optimisation des requêtes et des traitements, sécurisation des processus métier critiques.'],
+      },
+      {
+        title: 'Accompagnement de l\u2019équipe',
+        why: 'Faire monter en compétence les nouveaux arrivants sur une architecture en pleine migration.',
+        tech: ['Onboarding technique, partage de connaissances sur l\u2019architecture, aide au développement, revues de code et application de SOLID et Clean Code.'],
       },
     ],
-    stack: ['Java 25', 'Spring Boot', 'Spring Security', 'OAuth2 / OpenID Connect', 'Zitadel', 'Handlebars', 'Redis', 'PostgreSQL', 'Angular 19', 'RxJS', 'STOMP / WebSocket', 'Jest', 'GitLab CI', 'SonarQube'],
+    stack: ['Java 25', 'Spring Boot', 'Spring Security', 'OAuth2 / OpenID Connect', 'Zitadel', 'Handlebars', 'PostgreSQL', 'Angular 19', 'RxJS', 'STOMP / WebSocket', 'Jest', 'GitLab CI', 'SonarQube'],
   },
   {
     company: 'Teamwill',
     client: 'Mobilize Financial Services',
     role: 'Développeur Full Stack Senior',
-    period: '',
+    period: 'Avril 2025 – mai 2026',
     project: 'Intégration du SI interne avec la plateforme de leasing MILES',
     context:
       "Mobilize Financial Services finance et gère des contrats de leasing automobile. Le projet relie son système d'information à la plateforme MILES, avec un front découplé qui lit des données préparées à l'avance.",
@@ -120,8 +148,13 @@ const experiences: Experience[] = [
         why: 'Faire circuler les dossiers et les contrats entre le SI interne et MILES de façon fiable.',
         tech: [
           'Services Spring Boot 3 / Java 21 qui appellent les APIs MILES, mapping DTO ↔ modèle métier, gestion des erreurs et des timeouts.',
-          'APIs REST documentées avec OpenAPI.',
+          'APIs REST sécurisées (OAuth2) et documentées avec OpenAPI.',
         ],
+      },
+      {
+        title: 'Traitements batch',
+        why: 'Traiter en masse les dossiers et les échanges planifiés avec MILES, en dehors des heures de forte activité.',
+        tech: ['Jobs Spring Batch (lecture, traitement, écriture par lots), reprise sur erreur et suivi des exécutions.'],
       },
       {
         title: 'Pipeline de synchronisation vers le front',
@@ -136,7 +169,15 @@ const experiences: Experience[] = [
         why: 'Chiffrer et masquer les IBAN et les fiches tiers partout où ils sont stockés ou transmis.',
         tech: [
           'Librairie partagée de chiffrement authentifié AES-GCM 128 bits : le tag d’authentification détecte toute altération.',
-          '`Cipher` isolé par thread via `ThreadLocal`, car il n’est pas thread-safe. Tokenisation des IBAN et des fiches tiers.',
+          'Tokenisation des IBAN et des fiches tiers.',
+        ],
+      },
+      {
+        title: 'Proposition technique : actions exécutées après le commit',
+        why: "Ne jamais publier un événement ni envoyer une notification pour une transaction qui finit en rollback.",
+        tech: [
+          'Pattern déjà mis en œuvre chez LittleBig Connection : actions enregistrées dans un `ThreadLocal.withInitial(ArrayList::new)` pendant la transaction.',
+          'Exécution dans `afterTransactionCompletion()` d’un intercepteur Hibernate, puis `remove()` systématique pour éviter les fuites sur les threads réutilisés du pool.',
         ],
       },
       {
@@ -154,8 +195,13 @@ const experiences: Experience[] = [
           'Tests unitaires et d’intégration JUnit 5, plus de 80 % de couverture, SonarQube, revues de code.',
         ],
       },
+      {
+        title: 'Suivi de production',
+        why: 'Garder les flux de financement fiables une fois en production.',
+        tech: ['Analyse des anomalies, gestion des retours de production (MCO), propositions de solutions techniques, cérémonies Scrum avec les équipes métier et les experts MILES.'],
+      },
     ],
-    stack: ['Java 21', 'Spring Boot 3', 'Kafka', 'JPA / Hibernate', 'PostgreSQL', 'MongoDB', 'Nuxt 3', 'Vue 3', 'TypeScript', 'OpenAPI', 'SonarQube', 'Maven'],
+    stack: ['Java 21', 'Spring Boot 3', 'Spring Batch', 'Kafka', 'JPA / Hibernate', 'PostgreSQL', 'MongoDB', 'Nuxt 3', 'Vue 3', 'TypeScript', 'OpenAPI', 'SonarQube', 'Maven'],
   },
   {
     company: 'Infor',
@@ -191,7 +237,7 @@ const experiences: Experience[] = [
   {
     company: 'LittleBig Connection',
     role: 'Développeur Full Stack Senior',
-    period: '',
+    period: 'Mars 2022 – janvier 2024',
     project: 'Découpage d’un monolithe en microservices',
     context:
       'Plateforme SaaS qui permet aux grands groupes de piloter tous leurs prestataires IT externes. Migration d’un monolithe Java 11 / Spring Boot 2 vers des microservices Java 17 / Spring Boot 3 organisés par domaine métier, sans interruption de service.',
@@ -212,9 +258,50 @@ const experiences: Experience[] = [
         tech: ['RabbitMQ avec Spring AMQP (exchanges, queues, `@RabbitListener`), relances en cas d’échec.'],
       },
       {
+        title: 'APIs REST et intégrations',
+        why: 'Connecter la plateforme aux outils des clients grands comptes (achats, facturation).',
+        tech: ['Conception et développement d\u2019APIs REST et de services métier Spring Boot consommés par le front et par les systèmes des clients.'],
+      },
+      {
         title: 'Front GWT et Angular en parallèle',
         why: 'Continuer à livrer des fonctionnalités sur toute la plateforme pendant la migration de l’interface.',
         tech: ['Évolution des modules historiques en GWT et nouveaux modules en Angular 11 / PrimeNG, optimisation des tableaux à fort volume.'],
+      },
+      {
+        title: 'Front : tableau des candidatures (propositions)',
+        why: 'Permettre aux acheteurs de retrouver vite une candidature parmi des centaines de propositions de prestataires.',
+        tech: [
+          'Barre de recherche globale sur le tableau des propositions.',
+          'Filtres sur les colonnes statut et disponibilité, réinitialisation des filtres, tri sur les dates de création et de modification et sur la colonne profil.',
+          'Masquage du nom du candidat dans la page tant que les règles métier ne l’autorisent pas.',
+        ],
+      },
+      {
+        title: 'Front : nouvelle modale de détail d’une proposition',
+        why: 'Réunir dans un seul écran tout ce qu’il faut pour comparer, négocier et sélectionner un prestataire.',
+        tech: [
+          'Intégration de la nouvelle modale de détail, section résumé du projet.',
+          'Tableau comparatif des propositions et onglet Négociation (prix soumis, prix initial du fournisseur, acceptation d’une offre).',
+          'Actions depuis la modale : planifier un entretien, valider la sélection, afficher le formulaire au clic sur « Sélectionner », marquer une proposition comme spam.',
+          'Popin de conseils affichée uniquement à la première visite, script Pendo pour le suivi d’usage.',
+        ],
+      },
+      {
+        title: 'Actions exécutées après le commit',
+        why: 'N’envoyer les e-mails et ne lancer l’indexation que si la transaction est réellement validée.',
+        tech: [
+          'Actions et demandes d’indexation stockées par thread avec `ThreadLocal.withInitial()`, exécutées dans `afterTransactionCompletion()` d’un intercepteur Hibernate.',
+          'Nettoyage par `remove()` après chaque transaction pour éviter les fuites mémoire sur les threads réutilisés.',
+        ],
+      },
+      {
+        title: 'Git flow et livraison',
+        why: 'Livrer chaque version sans mélanger les développements en cours et les correctifs urgents.',
+        tech: [
+          'Une branche par ticket Jira, préfixée par type : `feature/LBC-xxxxx`, `bug/`, `defect/`, `hotfix/`, `poc/`, commits préfixés `[LBC-xxxxx]`.',
+          'Merge requests GitLab vers une branche `release/x.y.z` (ou une release de fonctionnalité comme `release/proposal-details`), puis merge de la release dans `master` et passage à la version `-SNAPSHOT` suivante.',
+          'Pipeline GitLab CI : build Maven, tests unitaires et d’intégration, SonarQube, scan Trivy, image Docker, migrations Liquibase ; traductions synchronisées avec Phrase.',
+        ],
       },
       {
         title: 'Qualité',
@@ -222,13 +309,13 @@ const experiences: Experience[] = [
         tech: ['TDD, JUnit 5, tests d’intégration et de mutation, plus de 90 % de couverture, revues de code.'],
       },
     ],
-    stack: ['Java 11 → 17', 'Spring Boot 2 → 3', 'DDD', 'Microservices', 'RabbitMQ', 'CDC', 'MySQL', 'MongoDB', 'GWT', 'Angular 11', 'PrimeNG', 'JUnit 5', 'GitLab'],
+    stack: ['Java 11 → 17', 'Spring Boot 2 → 3', 'DDD', 'Microservices', 'RabbitMQ', 'CDC', 'MySQL', 'MongoDB', 'GWT', 'Angular 11', 'PrimeNG', 'JUnit 5', 'GitLab', 'GitLab CI', 'Git flow'],
   },
   {
     company: 'Sofrecom (groupe Orange)',
     client: 'Orange France',
     role: 'Développeur Full Stack',
-    period: '',
+    period: 'Décembre 2019 – février 2022',
     project: 'PPDR, suivi du déploiement du réseau fixe',
     context:
       'Plateforme qui permet aux équipes opérationnelles et aux managers d’Orange de suivre l’avancement des chantiers de déploiement du réseau fixe et de les piloter.',
@@ -364,7 +451,7 @@ const projects: Project[] = [
     flow: ['IBAN', 'AES-GCM 128', 'Jeton', 'Stockage'],
     tech: [
       'AES-GCM : le tag d’authentification détecte toute altération des données chiffrées.',
-      '`Cipher` isolé par thread via `ThreadLocal`, car il n’est pas thread-safe.',
+      'Tokenisation des IBAN et des fiches tiers, librairie réutilisée par tous les services.',
     ],
     tags: ['Java 21', 'AES-GCM', 'PCI-DSS', 'RGPD'],
   },
@@ -393,16 +480,30 @@ const projects: Project[] = [
     tags: ['Angular 19', 'RxJS', 'i18n ICU'],
   },
   {
-    title: 'Rate limiting des clients OAuth2',
+    title: 'Rebranding Meet → Board sur 6 dépôts',
     company: 'Oodrive',
-    problem: 'Le Support devait pouvoir brider ou débloquer une intégration cliente trop bavarde sans développeur.',
-    solution: "Écran d'administration des quotas d'appels par client OAuth2, branché sur le moteur de rate limiting du serveur.",
-    flow: ['Client OAuth2', 'Filtre Spring', 'Compteur Redis', 'HTTP 429'],
+    problem: 'Le produit Oodrive Meet change de nom : logo, couleur et textes devaient basculer ensemble sur les portails, les e-mails et le design system.',
+    solution: "Changement propagé dans l'ordre des dépendances : d'abord le design system et la bibliothèque commune, puis les portails, les e-mails et les traductions.",
+    flow: ['Design system', 'Bibliothèque commune', 'Portails', 'E-mails', 'Traductions'],
     tech: [
-      'Compteur Redis à fenêtre fixe par `client_id` sur `/authorize`, `/token` et `/check_token`.',
-      'Écran Angular : configuration, activation, consommation en cours.',
+      'Couleur de marque ajoutée dans `oui-resources`, alignée dans `ng-asgard-admin-common` 27.24.0, puis montée dans les portails.',
+      'Logos et références Meet → Board dans `asgard-home-frontend`, `asgard-admin-frontend` et les templates `asgard-admin-emails`.',
+      'Fichiers de traduction mis à jour, casse « Board » corrigée, backend `asgard-home` livré avec le nouveau front.',
     ],
-    tags: ['Angular 19', 'Redis', 'OAuth2'],
+    tags: ['Angular', 'Design system', 'i18n', 'E-mails'],
+  },
+  {
+    title: 'Découpage d\u2019un monolithe en microservices',
+    company: 'LittleBig Connection',
+    problem: "Un monolithe Java 11 devenu difficile à faire évoluer, utilisé chaque jour par de grands groupes : impossible de tout réécrire d'un coup.",
+    solution: "Extraction progressive des domaines métier en microservices, avec synchronisation des données par CDC et échanges asynchrones par RabbitMQ, pendant que l'ancien système continue de tourner.",
+    flow: ['Monolithe', 'CDC', 'Microservices', 'RabbitMQ', 'GWT + Angular'],
+    tech: [
+      'Microservices Java 17 / Spring Boot 3 modélisés en DDD (agrégats, contextes délimités).',
+      'Capture des changements de la base MySQL du monolithe vers les nouveaux services, `@RabbitListener` avec relances.',
+      'TDD et tests de mutation : plus de 90 % de couverture.',
+    ],
+    tags: ['Java 17', 'Spring Boot 3', 'DDD', 'RabbitMQ', 'CDC'],
   },
 ]
 
