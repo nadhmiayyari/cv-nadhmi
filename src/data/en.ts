@@ -493,8 +493,33 @@ const projects: Project[] = [
       'Java 17 / Spring Boot 3 microservices modelled with DDD (aggregates, bounded contexts).',
       'Change capture from the monolith\u2019s MySQL database to the new services, `@RabbitListener` with retries.',
       'TDD and mutation testing: over 90% coverage.',
+      'Git flow: `feature/`, `bug/`, `hotfix/` branches per Jira ticket, merge requests into `release/x.y.z` then `master`.',
     ],
-    tags: ['Java 17', 'Spring Boot 3', 'DDD', 'RabbitMQ', 'CDC'],
+    tags: ['Java 17', 'Spring Boot 3', 'DDD', 'RabbitMQ', 'CDC', 'Git flow'],
+  },
+  {
+    title: 'Proposals module: table and details modal',
+    company: 'LittleBig Connection',
+    problem: 'Buyers had to compare, negotiate and select contractors among hundreds of proposals, across several screens.',
+    solution: 'A proposals table with search and filters, and a single details modal to compare, negotiate and decide.',
+    flow: ['Table', 'Search + filters', 'Details modal', 'Negotiation', 'Selection'],
+    tech: [
+      'Global search, status and availability filters, sorting on dates and profile.',
+      'Modal: project summary, comparison table, Negotiation tab, interview, validation, spam.',
+    ],
+    tags: ['Angular', 'PrimeNG', 'GWT', 'Spring Boot'],
+  },
+  {
+    title: 'Actions run after commit (ThreadLocal)',
+    company: 'LittleBig Connection · Teamwill',
+    problem: 'An e-mail or an event could be sent for a transaction that was eventually rolled back: the system announced something that did not exist in the database.',
+    solution: 'Actions are queued per thread during the transaction and run only after the commit. Pattern used at LittleBig, then proposed and implemented at Teamwill.',
+    flow: ['Request', 'Transaction', 'ThreadLocal', 'Commit', 'E-mail / Kafka'],
+    tech: [
+      '`ThreadLocal.withInitial(ArrayList::new)` filled during the transaction, drained in a Hibernate interceptor’s `afterTransactionCompletion()`.',
+      'Always `remove()` to avoid memory leaks on reused pool threads.',
+    ],
+    tags: ['Java', 'Hibernate', 'ThreadLocal', 'Kafka'],
   },
 ]
 

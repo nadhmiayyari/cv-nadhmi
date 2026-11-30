@@ -502,8 +502,33 @@ const projects: Project[] = [
       'Microservices Java 17 / Spring Boot 3 modélisés en DDD (agrégats, contextes délimités).',
       'Capture des changements de la base MySQL du monolithe vers les nouveaux services, `@RabbitListener` avec relances.',
       'TDD et tests de mutation : plus de 90 % de couverture.',
+      'Git flow : branches `feature/`, `bug/`, `hotfix/` par ticket Jira, merge requests vers `release/x.y.z` puis `master`.',
     ],
-    tags: ['Java 17', 'Spring Boot 3', 'DDD', 'RabbitMQ', 'CDC'],
+    tags: ['Java 17', 'Spring Boot 3', 'DDD', 'RabbitMQ', 'CDC', 'Git flow'],
+  },
+  {
+    title: 'Module Propositions : tableau et modale de détail',
+    company: 'LittleBig Connection',
+    problem: 'Les acheteurs devaient comparer, négocier et sélectionner des prestataires parmi des centaines de propositions, sur plusieurs écrans.',
+    solution: 'Un tableau des propositions avec recherche et filtres, et une modale de détail unique pour comparer, négocier et décider.',
+    flow: ['Tableau', 'Recherche + filtres', 'Modale de détail', 'Négociation', 'Sélection'],
+    tech: [
+      'Recherche globale, filtres statut et disponibilité, tris sur les dates et le profil.',
+      'Modale : résumé du projet, tableau comparatif, onglet Négociation, entretien, validation, spam.',
+    ],
+    tags: ['Angular', 'PrimeNG', 'GWT', 'Spring Boot'],
+  },
+  {
+    title: 'Actions exécutées après le commit (ThreadLocal)',
+    company: 'LittleBig Connection · Teamwill',
+    problem: 'Un e-mail ou un événement pouvait partir pour une transaction finalement annulée : le système annonçait quelque chose qui n’existait pas en base.',
+    solution: 'Les actions sont mises en attente par thread pendant la transaction et exécutées seulement après le commit. Pattern utilisé chez LittleBig, puis proposé et implémenté chez Teamwill.',
+    flow: ['Requête', 'Transaction', 'ThreadLocal', 'Commit', 'E-mail / Kafka'],
+    tech: [
+      '`ThreadLocal.withInitial(ArrayList::new)` alimenté pendant la transaction, vidé dans `afterTransactionCompletion()` d’un intercepteur Hibernate.',
+      '`remove()` systématique pour éviter les fuites mémoire sur les threads réutilisés du pool.',
+    ],
+    tags: ['Java', 'Hibernate', 'ThreadLocal', 'Kafka'],
   },
 ]
 
