@@ -293,6 +293,22 @@ const ui: Ui = {
   formNote: "Le message s'ouvre dans votre messagerie, prêt à envoyer.",
   formError: "Indiquez votre nom et votre message pour préparer l'e-mail.",
   mailSubject: 'Contact depuis le portfolio',
+  navContact: 'Contact',
+  navTop: 'Haut de page',
+  paletteTrigger: 'Aller à…',
+  paletteTitle: 'Palette de commandes',
+  palettePlaceholder: 'Une section, une action…',
+  paletteEmpty: 'Aucun résultat',
+  paletteGroupGo: 'Aller à',
+  paletteGroupDo: 'Actions',
+  paletteHint: '↑ ↓ pour choisir · Entrée pour valider · Échap pour fermer',
+  actionLang: 'Switch to English',
+  actionModeTech: 'Parcours : afficher le détail technique',
+  actionModeEssential: "Parcours : afficher l'essentiel",
+  actionCopyEmail: 'Copier mon adresse e-mail',
+  copied: 'Adresse copiée',
+  actionLinkedin: 'Ouvrir mon profil LinkedIn',
+  actionGithub: 'Ouvrir mon GitHub',
 }
 
 // ---------- Portfolio ----------

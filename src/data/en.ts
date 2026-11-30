@@ -286,6 +286,22 @@ const ui: Ui = {
   formNote: 'The message opens in your email app, ready to send.',
   formError: 'Enter your name and your message to write the email.',
   mailSubject: 'Contact from your portfolio',
+  navContact: 'Contact',
+  navTop: 'Back to top',
+  paletteTrigger: 'Go to…',
+  paletteTitle: 'Command palette',
+  palettePlaceholder: 'A section, an action…',
+  paletteEmpty: 'No results',
+  paletteGroupGo: 'Go to',
+  paletteGroupDo: 'Actions',
+  paletteHint: '↑ ↓ to choose · Enter to open · Esc to close',
+  actionLang: 'Passer en français',
+  actionModeTech: 'Experience: show technical details',
+  actionModeEssential: 'Experience: show the overview',
+  actionCopyEmail: 'Copy my email address',
+  copied: 'Address copied',
+  actionLinkedin: 'Open my LinkedIn profile',
+  actionGithub: 'Open my GitHub',
 }
 
 const expertise: Expertise[] = [

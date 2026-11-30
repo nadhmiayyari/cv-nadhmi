@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import RichText from './components/RichText.vue'
 import Icon from './components/Icon.vue'
 import HeroFlow from './components/HeroFlow.vue'
 import FlowChain from './components/FlowChain.vue'
 import ContactSection from './components/ContactSection.vue'
+import FlowDock from './components/FlowDock.vue'
+import CommandPalette, { type PaletteCommand } from './components/CommandPalette.vue'
 import { content, lang } from './i18n'
 
 const c = computed(() => content.value)
@@ -29,33 +31,110 @@ watch(mode, (value) => {
   }
 })
 
-const menuOpen = ref(false)
-const links = computed(() => [
-  { href: '#projets', label: c.value.ui.navProjects },
-  { href: '#parcours', label: c.value.ui.navCareer },
-  { href: '#competences', label: c.value.ui.navSkills },
-])
 const year = new Date().getFullYear()
 const initials = computed(() => c.value.profile.name.split(' ').map((p) => p[0]).join(''))
+
+// ---------- Dock et palette de commandes ----------
+const stops = computed(() => [
+  { id: 'projets', label: c.value.ui.navProjects },
+  { id: 'parcours', label: c.value.ui.navCareer },
+  { id: 'competences', label: c.value.ui.navSkills },
+  { id: 'contact', label: c.value.ui.navContact },
+])
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+const shortcut = isMac ? '⌘K' : 'Ctrl K'
+const paletteOpen = ref(false)
+const toast = ref('')
+let toastTimer = 0
+
+function goTo(id: string): void {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (id === 'top') window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+  else document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+  history.replaceState(null, '', id === 'top' ? '#top' : `#${id}`)
+}
+function showToast(text: string): void {
+  toast.value = text
+  window.clearTimeout(toastTimer)
+  toastTimer = window.setTimeout(() => (toast.value = ''), 2200)
+}
+
+const commands = computed<PaletteCommand[]>(() => {
+  const ui = c.value.ui
+  const go = ui.paletteGroupGo
+  const act = ui.paletteGroupDo
+  const list: PaletteCommand[] = [
+    ...stops.value.map((s) => ({ id: `go-${s.id}`, group: go, label: s.label, hint: `#${s.id}`, run: () => goTo(s.id) })),
+    { id: 'go-top', group: go, label: ui.navTop, run: () => goTo('top') },
+    {
+      id: 'lang', group: act, label: ui.actionLang, lang: lang.value === 'fr' ? 'en' : 'fr', hint: lang.value === 'fr' ? 'EN' : 'FR',
+      run: () => { lang.value = lang.value === 'fr' ? 'en' : 'fr' },
+    },
+    {
+      id: 'mode', group: act, label: mode.value === 'technique' ? ui.actionModeEssential : ui.actionModeTech,
+      run: () => { mode.value = mode.value === 'technique' ? 'essentiel' : 'technique'; goTo('parcours') },
+    },
+  ]
+  const p = c.value.profile
+  if (p.email) {
+    list.push({
+      id: 'email', group: act, label: ui.actionCopyEmail, hint: p.email,
+      run: async () => {
+        try {
+          await navigator.clipboard.writeText(p.email)
+          showToast(ui.copied)
+        } catch {
+          window.location.href = `mailto:${p.email}`
+        }
+      },
+    })
+  }
+  if (p.linkedin && !p.linkedin.includes('votre-profil')) {
+    list.push({ id: 'linkedin', group: act, label: ui.actionLinkedin, run: () => { window.open(p.linkedin, '_blank', 'noopener') } })
+  }
+  if (p.github) {
+    list.push({ id: 'github', group: act, label: ui.actionGithub, run: () => { window.open(p.github, '_blank', 'noopener') } })
+  }
+  return list
+})
+
+function onGlobalKey(event: KeyboardEvent): void {
+  const target = event.target as HTMLElement | null
+  const typing = !!target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault()
+    paletteOpen.value = !paletteOpen.value
+  } else if (event.key === '/' && !typing && !paletteOpen.value) {
+    event.preventDefault()
+    paletteOpen.value = true
+  }
+}
+onMounted(() => window.addEventListener('keydown', onGlobalKey))
+onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKey))
 </script>
 
 <template>
-  <header class="topbar">
-    <nav class="container topbar__inner" :aria-label="c.ui.navLabel">
-      <a href="#top" class="brand"><span class="brand__mark">{{ initials }}</span>{{ c.profile.name }}</a>
-      <div class="topbar__right">
-        <div class="lang" role="group" :aria-label="c.ui.langLabel">
-          <button type="button" lang="fr" :aria-pressed="lang === 'fr'" @click="lang = 'fr'">FR</button>
-          <button type="button" lang="en" :aria-pressed="lang === 'en'" @click="lang = 'en'">EN</button>
-        </div>
-        <button class="menu-btn" type="button" :aria-expanded="menuOpen" aria-controls="menu" @click="menuOpen = !menuOpen">{{ c.ui.menu }}</button>
-      </div>
-      <ul id="menu" :class="['menu', { 'is-open': menuOpen }]">
-        <li v-for="l in links" :key="l.href"><a :href="l.href" @click="menuOpen = false">{{ l.label }}</a></li>
-        <li><a href="#contact" class="btn btn--small" @click="menuOpen = false">{{ c.ui.contactMe }}</a></li>
-      </ul>
-    </nav>
-  </header>
+  <FlowDock
+    v-model:lang="lang"
+    :stops="stops"
+    :initials="initials"
+    :name="c.profile.name"
+    :nav-label="c.ui.navLabel"
+    :lang-label="c.ui.langLabel"
+    :top-label="c.ui.navTop"
+    :palette-label="c.ui.paletteTrigger"
+    :shortcut="shortcut"
+    @open-palette="paletteOpen = true"
+  />
+  <CommandPalette
+    v-model:open="paletteOpen"
+    :commands="commands"
+    :title="c.ui.paletteTitle"
+    :placeholder="c.ui.palettePlaceholder"
+    :empty="c.ui.paletteEmpty"
+    :hint="c.ui.paletteHint"
+  />
+  <p class="toast" role="status" aria-live="polite">{{ toast }}</p>
 
   <main id="top">
     <!-- En-tête -->

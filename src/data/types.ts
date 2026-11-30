@@ -82,6 +82,22 @@ export interface Ui {
   formNote: string
   formError: string
   mailSubject: string
+  navContact: string
+  navTop: string
+  paletteTrigger: string
+  paletteTitle: string
+  palettePlaceholder: string
+  paletteEmpty: string
+  paletteGroupGo: string
+  paletteGroupDo: string
+  paletteHint: string
+  actionLang: string
+  actionModeTech: string
+  actionModeEssential: string
+  actionCopyEmail: string
+  copied: string
+  actionLinkedin: string
+  actionGithub: string
 }
 
 export interface Content {
